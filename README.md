@@ -1,30 +1,61 @@
-# UC HUB — Front-end demonstrativo
+# Fluxora — Gestão de Fluxo
 
-## Executar
-1. Extraia o ZIP.
-2. Abra `index.html` no Chrome, Edge ou Firefox.
-3. Não precisa instalar nada nem executar servidor.
+Frontend final do protótipo acadêmico de gestão de projetos, solicitações e tarefas.
+O código Java existente foi preservado. A interface web deste protótipo utiliza React, Vite e JavaScript.
+
+## Executar no computador
+
+Instale o Node.js 24 e, na pasta do projeto, execute:
+
+```sh
+npm ci
+npm run dev
+```
+
+Abra o endereço que o Vite informar, incluindo a subpasta `/projeto-A3-codigo_java/`.
+Não abra o `index.html` diretamente: o navegador precisa receber a versão processada pelo Vite.
+
+## Compilar e conferir a publicação
+
+```sh
+npm run build
+npm run preview
+```
+
+O resultado fica em `dist/`. A configuração `base` corresponde ao nome deste repositório.
+O logotipo, favicon e script funcional usam essa mesma base para funcionar no GitHub Pages.
+
+## Publicar no GitHub Pages
+
+1. Envie os arquivos deste projeto para a raiz da branch `main`, incluindo `src`, `public`, `.figma/make/site.json` e `.github/workflows/deploy-pages.yml`.
+2. No repositório, abra **Settings → Pages → Build and deployment → Source** e selecione **GitHub Actions**.
+3. Na aba **Actions**, execute **Publicar Fluxora no GitHub Pages → Run workflow**. Novos envios para `main` também publicam automaticamente.
+4. Aguarde os jobs `build` e `deploy` ficarem verdes.
+5. Abra https://eduardoantunesdev07.github.io/projeto-A3-codigo_java/ e atualize com Ctrl+F5.
+
+O workflow instala as dependências, compila e publica somente a pasta `dist`.
 
 ## Funcionalidades
-- Dashboard e indicadores demonstrativos.
-- Cadastro/edição de projetos (Gestor).
-- Cadastro, listagem, filtros e detalhes de solicitações.
-- Aprovação e rejeição exclusiva do Gestor.
-- Justificativa obrigatória na rejeição.
-- Criação de tarefa somente após aprovação.
-- Quadro de tarefas: A Fazer, Em Andamento e Concluído.
-- Alternância entre Gestor, Executor/Analista e Solicitante para demonstrar permissões.
-- Relatório resumido, horário de corte configurável e exportação de dados JSON.
-- Usuários e matriz resumida de permissões.
-- Logs de atividades e layout responsivo.
 
-## Observações técnicas
-Este pacote é um protótipo de front-end para a apresentação acadêmica. Os dados ficam no `localStorage` do navegador. Não há back-end, banco relacional, login seguro, API, sincronização entre computadores, envio real de notificações ou agendamento no servidor. Esses recursos exigem desenvolvimento posterior do back-end. A troca de perfil é apenas uma simulação para demonstrar a matriz de permissões.
+- Visão geral e indicadores.
+- Cadastro e edição de projetos.
+- Registro e acompanhamento de solicitações.
+- Aprovação/rejeição e geração de tarefas.
+- Tarefas por etapa, relatórios e exportação JSON.
+- Demonstração de perfis e permissões.
 
-Para reiniciar os dados, abra o console do navegador e execute:
-`localStorage.removeItem("uchub-demo-v1"); location.reload();`
+## Dados do protótipo
 
-## Arquivos
-- `index.html`: estrutura.
-- `styles.css`: aparência e responsividade.
-- `app.js`: navegação, dados e regras demonstrativas.
+Os dados ficam no `localStorage` do navegador: não são compartilhados entre computadores.
+A troca de perfil é demonstrativa. Esta versão não possui autenticação real nem conexão do frontend com o backend Java.
+Para reiniciar a demonstração, no console do navegador:
+
+```js
+localStorage.removeItem('fluxora-demo-v1');
+location.reload();
+```
+
+## Correção da tela branca
+
+O site anterior apontava diretamente para `/src/main.tsx`, sem compilação, e o repositório não continha `src` e `public`.
+Esta atualização inclui os arquivos finais do frontend, corrige os caminhos para a subpasta do GitHub Pages e acrescenta a publicação automática.
