@@ -1,0 +1,10 @@
+{
+  "description": "A student hub for organizing university projects, resources, and collaboration, helping classmates stay connected and on track.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
