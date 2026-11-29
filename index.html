@@ -1,1 +1,17 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UC HUB</title><link rel="stylesheet" href="styles.css"></head><body><aside><div class="brand">▣ UC HUB</div><small>GESTÃO DE FLUXO</small><nav id="nav"><button data-page="dashboard">▦ Visão geral</button><button data-page="projects">▣ Projetos</button><button data-page="requests">▤ Solicitações</button><button data-page="approvals">✓ Aprovações <b id="pending">0</b></button><button data-page="tasks">◷ Minhas tarefas</button><button data-page="reports">▥ Relatórios</button><button data-page="team">⚙ Usuários e permissões</button></nav><div class="user">GS · Usuário de demonstração</div></aside><main><header><span id="crumb">Visão geral</span><label>Perfil de demonstração <select id="role"><option value="manager">Gestor do Projeto</option><option value="executor">Executor / Analista</option><option value="requester">Solicitante</option></select></label></header><section id="app"></section><footer>UC HUB · Protótipo acadêmico · Dados salvos neste navegador</footer></main><dialog id="modal"><form method="dialog"><h2 id="mtitle"></h2><div id="mbody"></div><div class="actions"><button class="btn">Cancelar</button><button class="btn primary" id="msubmit" type="button">Salvar</button></div></form></dialog><div id="toast"></div><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fluxora — plataforma acadêmica de gestão de fluxo, projetos e solicitações."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Fluxora — Gestão de Fluxo</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
